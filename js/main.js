@@ -1,4 +1,4 @@
-// Africa's lost decade on preterm births — D3 narrative engine.
+// Africa's lost decade on preterm births : D3 narrative engine.
 // Cloned from africa-mmr-2030; adapted for PTB+NMR 2010→2020 retrospective.
 
 import { countries } from "../data/countries.js";
@@ -25,7 +25,7 @@ export const fmt = {
   si:       d3.format(".2s"),
 };
 
-export const SDG_NMR_TARGET = 12;        // SDG 3.2 — NMR ≤ 12 per 1,000 livebirths
+export const SDG_NMR_TARGET = 12;        // SDG 3.2: NMR ≤ 12 per 1,000 livebirths
 export const HIC_REFERENCE_RATE = 8.0;   // counterfactual: ~ high-income average PTB rate (~8%)
 export const BASE_YEAR   = 2010;
 export const TARGET_YEAR = 2020;
@@ -43,7 +43,7 @@ export const seriesByIso = (() => {
 
 export const state = {
   counter: 0,
-  rVar:    "ptb",     // ptb | nmr | count — drives the paradox scene
+  rVar:    "ptb",     // ptb | nmr | count, drives the paradox scene
   countries,
   basemap: null,
 };

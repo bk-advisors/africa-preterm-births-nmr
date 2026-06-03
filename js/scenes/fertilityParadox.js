@@ -1,4 +1,4 @@
-// Scene 4 — the fertility paradox.
+// Scene 4 : the fertility paradox.
 // Twin panels: LEFT = continent-wide preterm RATE (flat), RIGHT = preterm
 // COUNT (growing). The mode-switch toggles between PTB and NMR views.
 
@@ -76,30 +76,30 @@ export default async function fertilityParadox({ state, groups, signal }) {
 
   const bodyByMode = {
     ptb: `
-      <strong>Same rate. More babies. More loss.</strong> The continent-wide
-      preterm birth rate barely moved between 2010 and 2020
+      Africa's preterm birth rate barely moved between 2010 and 2020
       (<span style="color:#bc4749;">${leftDeltaPct >= 0 ? "+" : ""}${leftDeltaPct.toFixed(1)}%</span>).
       <br/><br/>
-      But the count of preterm babies grew by
+      The count of preterm babies still grew by
       <span style="color:#bc4749;font-weight:600;">+${rightDeltaPct.toFixed(0)}%</span>
-      over the same decade — driven entirely by Africa's growing birth cohort.
-      Fertility outpaced progress.`,
+      over the same decade. With the rate flat, a larger birth cohort
+      arithmetically produces more preterm babies.`,
     nmr: `
-      Neonatal mortality <em>did</em> fall — by roughly
-      <span style="color:#005CB9;">${Math.abs(leftDeltaPct).toFixed(0)}%</span> across
-      African countries on average. The treatment battle is being won, inch
-      by inch.
+      Neonatal mortality did fall by roughly
+      <span style="color:#005CB9;">${Math.abs(leftDeltaPct).toFixed(0)}%</span>
+      across African countries on average. Care for babies after they arrive
+      has improved.
       <br/><br/>
-      But the count of preterm babies still grew by
-      <span style="color:#bc4749;">+${rightDeltaPct.toFixed(0)}%</span>. The
-      prevention battle is being lost.`,
+      Yet the count of preterm babies still grew by
+      <span style="color:#bc4749;">+${rightDeltaPct.toFixed(0)}%</span> over
+      the same period. Preventing preterm birth in the first place has not
+      kept pace.`,
     count: `
       Africa's total annual livebirths grew from roughly
       <span style="color:#bc4749;">${(yearly[0].count * 100 / yearly[0].rate / 1e6).toFixed(0)}M</span>
       to <span style="color:#bc4749;">${(yearly[yearly.length-1].count * 100 / yearly[yearly.length-1].rate / 1e6).toFixed(0)}M</span>
-      across the decade. With the preterm rate flat, a bigger denominator
-      mechanically means more preterm babies. That's the math behind the
-      paradox.`,
+      across the decade. With the preterm rate flat, a larger denominator
+      arithmetically produces more preterm babies. That is the mechanism
+      behind the paradox.`,
   };
 
   setSection({
@@ -150,6 +150,19 @@ export default async function fertilityParadox({ state, groups, signal }) {
 function drawPanel({ g, x, y, w, h, title, deltaPct, data, fmt, color }) {
   const panel = g.append("g").attr("transform", `translate(${x},${y})`);
 
+  // ---- Adaptive tick precision ----
+  // If the data values are very tightly clustered, the supplied fmt() will
+  // round consecutive ticks to identical strings ("9.9%, 9.9%, 9.9%, …").
+  // Detect that case and bump precision so each tick reads distinctly.
+  const span = d3.max(data, (d) => d.value) - d3.min(data, (d) => d.value);
+  const isPct = fmt(0).includes("%");
+  const tickFmt = (() => {
+    if (!isPct) return fmt;
+    if (span < 0.3)  return (v) => v.toFixed(2) + "%";
+    if (span < 1.5)  return (v) => v.toFixed(1) + "%";
+    return fmt;
+  })();
+
   // Card bg.
   panel.append("rect")
     .attr("x", 0).attr("y", 0).attr("width", w).attr("height", h)
@@ -181,8 +194,12 @@ function drawPanel({ g, x, y, w, h, title, deltaPct, data, fmt, color }) {
   const ys = d3.scaleLinear().domain([yExtent[0] - pad, yExtent[1] + pad])
     .range([h - 50, 60]);
 
-  // Gridlines.
-  ys.ticks(3).forEach((t) => {
+  // Gridlines (deduped: skip a tick if its label collides with the previous one).
+  const seenLabels = new Set();
+  ys.ticks(4).forEach((t) => {
+    const label = tickFmt(t);
+    if (seenLabels.has(label)) return;
+    seenLabels.add(label);
     panel.append("line")
       .attr("x1", 24).attr("x2", w - 24)
       .attr("y1", ys(t)).attr("y2", ys(t))
@@ -190,7 +207,7 @@ function drawPanel({ g, x, y, w, h, title, deltaPct, data, fmt, color }) {
     panel.append("text").attr("x", 18).attr("y", ys(t) + 4)
       .attr("text-anchor", "end")
       .style("font", "10px 'Open Sans',system-ui,sans-serif").style("fill", "#888")
-      .text(fmt(t));
+      .text(label);
   });
 
   // Line.
@@ -217,14 +234,15 @@ function drawPanel({ g, x, y, w, h, title, deltaPct, data, fmt, color }) {
     .attr("cx", xs(last.year)).attr("cy", ys(last.value))
     .attr("r", 0).attr("fill", color)
     .transition().delay(1200).duration(300).attr("r", 5);
+  // Offset labels by the dot radius + a small gap so the dot can't cover the digits.
   panel.append("text")
-    .attr("x", xs(first.year)).attr("y", ys(first.value) - 10)
+    .attr("x", xs(first.year) + 8).attr("y", ys(first.value) - 10)
     .attr("text-anchor", "start")
     .style("font", "600 11px 'Open Sans',system-ui,sans-serif").style("fill", "#666")
     .text(`${first.year}: ${fmt(first.value)}`)
     .style("opacity", 0).transition().delay(400).duration(400).style("opacity", 1);
   panel.append("text")
-    .attr("x", xs(last.year)).attr("y", ys(last.value) - 10)
+    .attr("x", xs(last.year) - 8).attr("y", ys(last.value) - 10)
     .attr("text-anchor", "end")
     .style("font", "700 12px 'Open Sans',system-ui,sans-serif").style("fill", color)
     .text(`${last.year}: ${fmt(last.value)}`)

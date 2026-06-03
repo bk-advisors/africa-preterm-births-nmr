@@ -1,4 +1,4 @@
-// Africa preterm births & NMR — shared utilities for main.js and the scene modules.
+// Africa preterm births & NMR : shared utilities for main.js and the scene modules.
 
 import { SDG_NMR_TARGET } from "./main.js";
 
@@ -61,7 +61,7 @@ function compactCount(n) {
 
 export function updateCallout(country) {
   d3.select("#callOutCity").html(
-    `${country.name} <span style="color:#888;font-weight:400;">— ${country.iso3}</span>`
+    `${country.name} <span style="color:#888;font-weight:400;">(${country.iso3})</span>`
   );
 
   d3.select("#td-ptb-2010").html(fmtPct(country.ptb_rate_2010) + "%");
@@ -77,7 +77,7 @@ export function updateCallout(country) {
     klass  = "on-track-yes";
   } else {
     const gap = country.nmr_2020 - SDG_NMR_TARGET;
-    status = `Off track — NMR is ${fmt0(gap)} above SDG 3.2 target`;
+    status = `Off track: NMR is ${fmt0(gap)} above SDG 3.2 target`;
     klass  = "on-track-no";
   }
   d3.select("#td-on-track")
@@ -112,7 +112,7 @@ export function clearGroups(groups, keep = []) {
 }
 
 // ---------------------------------------------------------------------------
-// Africa Mercator projection — memoised per (width, height).
+// Africa Mercator projection : memoised per (width, height).
 // ---------------------------------------------------------------------------
 
 let _projection = null;
@@ -157,7 +157,7 @@ export const ptbColor = d3.scaleLinear()
   .range(["#cfe0f3", "#F8A623", "#e88e6d", "#bc4749", "#7a1d1f"])
   .clamp(true);
 
-// NMR colour scale — anchored to SDG 3.2 target (12).
+// NMR colour scale : anchored to SDG 3.2 target (12).
 export const nmrColor = d3.scaleLinear()
   .domain([0, 12, 25, 35, 50])
   .range(["#cfe0f3", "#F8A623", "#e88e6d", "#bc4749", "#7a1d1f"])

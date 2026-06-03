@@ -1,6 +1,6 @@
 # africa-preterm-births-nmr
 
-D3 v7 scrolly-tell on African countries' preterm birth and neonatal mortality trajectories from **2010 to 2020**. A retrospective companion to [`africa-mmr-2030`](https://bk-advisors.github.io/africa-mmr-2030/) — same narrative engine, same BKA brand palette, same Tufte/Few/Cairo principles, new story.
+D3 v7 scrolly-tell on African countries' preterm birth and neonatal mortality trajectories from **2010 to 2020**. A retrospective companion to [`africa-mmr-2030`](https://bk-advisors.github.io/africa-mmr-2030/): same narrative engine, same BKA brand palette, same Tufte/Few/Cairo principles, new story.
 
 **Live chart:** https://bk-advisors.github.io/africa-preterm-births-nmr/
 
@@ -12,26 +12,26 @@ Between 2010 and 2020, **not a single one of Africa's 54 countries measurably re
 
 | # | Scene | Visual |
 |---|---|---|
-| 0 | `lostDecadeIntro` | Faded Africa basemap behind the one-sentence hook |
-| 1 | `baselineChoropleth` | Africa choropleth, preterm birth rate 2020, high-income reference marked on the legend |
-| 2 | `topByPtb` | Top-22 African countries ranked by 2020 PTB rate, HIC reference line at 8% |
-| 3 | `trendSmallMultiples` | 12 highest-burden countries, 2010-2020 PTB trajectories — the flat lines ARE the story |
+| 0 | `lostDecadeIntro` | Faded Africa basemap with a verbatim Lancet 2023 quote overlaid; opening narration on the right |
+| 1 | `baselineChoropleth` | Treemap of African countries sized by 2020 preterm count, coloured by rate, HIC reference marked on the legend |
+| 2 | `topByPtb` | Slope chart of all 54 African countries' preterm rate 2010 vs 2020, HIC reference dashed line at 8% |
+| 3 | `trendSmallMultiples` | Heatmap of 54 countries by 11 years (2010 to 2020); horizontal stripes show the rate barely moved |
 | 4 | `fertilityParadox` | Twin time-series panels: rate (flat) vs count (growing). **Mode-switch**: PTB / NMR / count |
-| 5 | `ptbVsNmr` | Scatter — PTB rate (x) vs NMR (y), bubble size = annual preterm births, color = SDG 3.2 status |
-| 6 | `excessBabies` | Dot-towers — 1 dot = 5,000 excess preterm babies vs HIC reference rate. Nigeria, Ethiopia, DRC dominate |
-| 7 | `finalText` | Five takeaways + closing quote over faded basemap |
+| 5 | `ptbVsNmr` | Connected scatter: each country plotted at 2010 and 2020, joined by an arrow, in PTB by NMR space |
+| 6 | `excessBabies` | Waffle chart of 2020 preterm births (1 square = 5K), navy = HIC-baseline share, red = excess; sub-region breakdown bar beneath |
+| 7 | `finalText` | Five takeaways and a verbatim closing quote from the paper over a faded basemap |
 
 ## URL parameters
 
-- `?country=NGA` — opens at the scatter (scene 5) with the named country in focus.
-- `?step=N` — jump to any scene 0-7.
+- `?country=NGA`: opens at the scatter (scene 5) with the named country in focus.
+- `?step=N`: jump to any scene 0-7.
 
 ## Data
 
 - **Preterm birth estimates:** [Ohuma et al., *Lancet* 2023](https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)00878-4/fulltext), country-level deposit at [github.com/WorldHealthOrganization/mca-pretermbirths-analysis](https://github.com/WorldHealthOrganization/mca-pretermbirths-analysis). The PDF is included in [`source paper/`](source%20paper/).
 - **Neonatal mortality estimates:** WHO GHO indicator `WHOSIS_000003` (UN IGME).
 - **Africa scope:** UN-defined 54 sovereign states. (WHO's AFR region excludes North Africa; we whitelist by ISO-3.)
-- **High-income reference rate:** 8% — the approximate average preterm rate across high-income countries in the Lancet paper; used as the visual anchor on every scene.
+- **High-income reference rate:** 8%, the approximate average preterm rate across high-income countries in the Lancet paper. Used as the visual anchor on every scene.
 
 ## Repo layout
 
@@ -51,8 +51,8 @@ js/
     excessBabies.js                       Scene 6
     finalText.js                          Scene 7
 data/
-  countries.js                            ES module — 54 African countries, summary fields
-  ptb_series.js                           ES module — year-by-year PTB rates 2010-2020
+  countries.js                            ES module: 54 African countries, summary fields
+  ptb_series.js                           ES module: year-by-year PTB rates 2010-2020
   africa_countries.geojson                Basemap (Mercator-suited)
   africa_preterm_nmr.csv                  Clean joined CSV (for R/audit + downstream)
   who_ptb_country_estimates.csv           Authoritative WHO deposit (committed, ~300 KB)
@@ -97,7 +97,7 @@ Keyboard nav: ←/→ navigate scenes; 1/2/3 swap the active mode on the paradox
 
 ## Palette
 
-BKA brand — matches the existing `africa-mmr` and `africa-mmr-2030` pieces so they read as a series.
+BKA brand. Matches the existing `africa-mmr` and `africa-mmr-2030` pieces so they read as a series.
 
 - `#242852` BKA navy (titles, "2010", baseline)
 - `#F8A623` BKA amber (high-income reference, SDG target line)
