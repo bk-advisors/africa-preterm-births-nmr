@@ -1,0 +1,40 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto rendering artifacts
+search.json
+site_libs/
+CLAUDE.html
+
+# Project docs (private — not for public repo)
+CLAUDE.md
+WORKFLOW.md
+
+# LinkedIn post drafts (private — narrative working copies)
+linkedin-post-draft.docx
+linkedin-post-draft.md
+*.linkedin-draft.docx
+
+# Raw API dumps (re-fetch with curl per R/prep_africa_preterm_nmr.R)
+data/who_nmr_raw.json
+data/who_preterm_rate_raw.json
+data/who_preterm_number_raw.json
+data/who_countries_raw.json
+data/un_igme_nmr_raw.json
+data/world_bank_nmr_raw.json
+
+# Cached API data (re-fetch with R/fetch_validation_data.R)
+data/validation_cache.rds
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
