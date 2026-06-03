@@ -1,5 +1,0 @@
-project:
-  type: website
-  output-dir: .
-  render:
-    - interactive-africa-preterm-nmr.qmd
